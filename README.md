@@ -1,3 +1,5 @@
+
+
 <div dir="rtl">
 
 # سؤالات دانشگاهی با هوش مصنوعی
@@ -25,7 +27,6 @@
 پیش‌نیازها: Git، حساب Cloudflare و Node.js نسخه‌ی `^22.19.0 || ^24.11.0 || >=26.0.0` همراه npm.
 
 ### ۱. دریافت کد و نصب
-<div dir="ltr">
 
 ```bash
 git clone https://github.com/hayyan71/ai-exam-questions-db.git
@@ -34,62 +35,76 @@ npm ci
 npx cf auth login
 ```
 
-</div>
-
 ### ۲. ساخت دیتابیس
-<div dir="ltr">
 
 ```bash
 npx cf d1 create --name ai-exam-questions-db
 ```
 
-</div>
 شناسه‌ی (ID) دیتابیس ساخته‌شده را یادداشت کنید.
 
 ### ۳. اجرای فایل‌های SQL
-ترتیب مهم است: اول `databases/schema.sql` (جدول‌ها و ایندکس‌های `subjects`، `chapters`، `questions` و `reviews`) و بعد `databases/gemini-code-1798211114680.sql` (فصل ۱۷ و ۱۵ سؤال آن).
 
-ساده‌ترین راه در همه‌ی سیستم‌عامل‌ها: در داشبورد Cloudflare دیتابیس D1 خود را باز کنید و در بخش **Console** محتوای هر فایل را جای‌گذاری و اجرا کنید.
+فایل‌های SQL برای ایجاد جدول‌ها و وارد کردن اطلاعات در دیتابیس استفاده می‌شوند. ترتیب اجرای آن‌ها اهمیت دارد.
 
-یا در Linux و macOS از پوشه‌ی `api`:
-<div dir="ltr">
+**مرحله اول: ایجاد ساختار دیتابیس**
 
-```bash
-npx cf d1 query YOUR_DATABASE_ID --sql "$(sed '1s/^\xEF\xBB\xBF//' ../databases/schema.sql)"
-npx cf d1 query YOUR_DATABASE_ID --sql "$(cat ../databases/gemini-code-1798211114680.sql)"
-```
+ابتدا فایل `databases/schema.sql` را اجرا کنید. این فایل جدول‌ها، محدودیت‌ها و ایندکس‌های موردنیاز را ایجاد می‌کند.
 
-</div>
+**مرحله دوم: وارد کردن اطلاعات**
+
+پس از ایجاد جدول‌ها، می‌توانید فایل SQL حاوی اطلاعات موردنظر خود را اجرا کنید. دستورات این فایل باید با ساختار جدول‌های دیتابیس سازگار باشند.
+
+**روش اجرا از طریق داشبورد Cloudflare:**
+
+1. وارد حساب Cloudflare شوید.
+2. از بخش **Storage & Databases** وارد **D1 SQL Database** شوید.
+3. دیتابیس موردنظر را انتخاب کنید.
+4. به بخش **Console** بروید.
+5. محتوای فایل SQL را در ویرایشگر قرار دهید.
+6. دستورها را اجرا کنید.
+7. در صورت وجود فایل SQL دیگری برای وارد کردن اطلاعات، همین مراحل را برای آن تکرار کنید.
+
+**نکات مهم:**
+
+- فایل ایجاد ساختار دیتابیس باید پیش از فایل‌های حاوی اطلاعات اجرا شود.
+- قبل از اجرای دستورات، مطمئن شوید دیتابیس درستی را انتخاب کرده‌اید.
+- اجرای مجدد بعضی دستورات SQL ممکن است باعث ایجاد خطا یا تکرار اطلاعات شود.
+- در صورت بروز خطا، متن خطا را بررسی کنید و از اجرای دوباره‌ی دستورات بدون بررسی علت خودداری کنید.
 
 ### ۴. تنظیم Worker
-- در `api/cloudflare.config.ts` مقدار `id` دیتابیس را با شناسه‌ی خودتان عوض کنید. نام binding (`ai_exam_questions_db`) را تغییر ندهید. اگر نام دیتابیس دیگری انتخاب کرده‌اید، `name` آن را هم اصلاح کنید.
+
+- در `api/cloudflare.config.ts` مقدار `id` دیتابیس را با شناسه‌ی دیتابیس خودتان جایگزین کنید. نام binding (`ai_exam_questions_db`) را تغییر ندهید. اگر نام دیتابیس دیگری انتخاب کرده‌اید، مقدار `name` را نیز اصلاح کنید.
 - نام Worker برابر `ai-exam-questions-api` است.
-- در `api/src/index.ts`، در `ALLOWED_ORIGINS`، مقدار `https://hayyan71.github.io` را با آدرس سایت خودتان (بدون مسیر) عوض کنید.
+- در `api/src/index.ts`، در `ALLOWED_ORIGINS`، مقدار `https://hayyan71.github.io` را با آدرس سایت خودتان (بدون مسیر) جایگزین کنید.
 
 ### ۵. استقرار
-<div dir="ltr">
 
 ```bash
 npm run deploy
 ```
 
-</div>
-
 ### ۶. اتصال سایت
-در `config.js` مقدار `API_BASE` را آدرسی بگذارید که استقرار چاپ می‌کند:
-<div dir="ltr">
+
+در فایل `config.js` مقدار `API_BASE` را با آدرس Worker خودتان جایگزین کنید:
 
 ```js
 API_BASE: "https://ai-exam-questions-api.YOUR_SUBDOMAIN.workers.dev",
 ```
 
-</div>
-
 ## انتشار سایت
 
-- **GitHub Pages:** کد را در مخزن خودتان Push کنید و در Settings ← Pages گزینه‌ی Deploy from a branch، شاخه‌ی `main` و پوشه‌ی `/ (root)` را انتخاب کنید.
-- **هاست شخصی:** فایل‌های `index.html`، `style.css`، `config.js` و `app.js` را آپلود کنید.
-- **آزمایش محلی:** در ریشه‌ی پروژه `python -m http.server 8000` را اجرا و `http://localhost:8000` را باز کنید (به Python 3 نیاز دارد).
+<p dir="rtl" align="right">
+• <strong>GitHub Pages:</strong> کد را در مخزن خودتان Push کنید و در Settings ← Pages گزینه‌ی Deploy from a branch، شاخه‌ی <code>main</code> و پوشه‌ی <code>/ (root)</code> را انتخاب کنید.
+</p>
+
+<p dir="rtl" align="right">
+• <strong>هاست شخصی:</strong> فایل‌های <code>index.html</code>، <code>style.css</code>، <code>config.js</code> و <code>app.js</code> را آپلود کنید.
+</p>
+
+<p dir="rtl" align="right">
+• <strong>آزمایش محلی:</strong> در ریشه‌ی پروژه دستور <code>python -m http.server 8000</code> را اجرا کنید و آدرس <code>http://localhost:8000</code> را در مرورگر باز کنید. برای این کار به Python 3 نیاز دارید.
+</p>
 
 ## دستورهای توسعه (در پوشه‌ی `api`)
 
@@ -103,7 +118,9 @@ API_BASE: "https://ai-exam-questions-api.YOUR_SUBDOMAIN.workers.dev",
 
 ## فناوری‌ها و ساختار
 
-HTML، CSS و JavaScript؛ Marked، DOMPurify و KaTeX؛ Cloudflare Workers و D1؛ TypeScript، `cf`، Vite+ و Vitest.
+<p dir="rtl" align="right">
+HTML، CSS و JavaScript؛ Marked، DOMPurify و KaTeX؛ Cloudflare Workers و D1؛ TypeScript، <code>cf</code>، Vite+ و Vitest.
+</p>
 
 | مسیر | نقش |
 |---|---|
@@ -119,3 +136,4 @@ HTML، CSS و JavaScript؛ Marked، DOMPurify و KaTeX؛ Cloudflare Workers و D
 کد این پروژه با کمک هوش مصنوعی نوشته شده است.
 
 </div>
+
