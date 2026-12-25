@@ -1,0 +1,26 @@
+import { bindings, defineConfig } from "cf/config";
+import * as entrypoint from "./src/index.ts" with { type: "cf-worker" };
+
+export default defineConfig({
+	worker: {
+		name: "ai-exam-questions-api",
+		compatibilityDate: "2026-12-17",
+		entrypoint,
+
+		observability: {
+			enabled: true,
+			logs: { enabled: true },
+			traces: { enabled: true, headSamplingRate: 0.05 },
+			issues: { enabled: true },
+		},
+
+		env: {
+			WORLD: bindings.text("World"),
+
+			ai_exam_questions_db: bindings.d1({
+				id: "aa245d7f-bd2c-4aa7-b220-ca8c464c9916",
+				name: "ai-exam-questions-db",
+			}),
+		},
+	},
+});
