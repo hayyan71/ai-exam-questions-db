@@ -3,6 +3,10 @@ body{margin:0;background:#f6f8fa;color:#1f2328;font:400 16px/1.9 Vazirmatn,Tahom
 .wrap{max-width:780px;margin:0 auto;padding:16px}
 header{background:#fff;border-bottom:1px solid #d1d9e0}
 h1{font-size:1.35rem;margin:0 0 8px}
+.subtitle{margin:0 0 12px;color:#59636e;font-size:.85rem}
+footer{border-top:1px solid #d1d9e0;text-align:center;font-size:.8rem;color:#59636e;overflow-wrap:anywhere}
+footer p{margin:0}
+footer a{color:#0969da;display:inline-block}
 .filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 select{display:block;width:100%;font:inherit;padding:6px 10px;border:1px solid #d1d9e0;border-radius:6px;background:#fff;color:inherit}
 #status{text-align:center;color:#59636e;padding:12px 0}

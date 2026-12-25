@@ -90,7 +90,7 @@ function tags(reviews) {
 function card(q, i) {
   const el = node("article", "card"), body = node("div", "body");
   const number = q[F.number] ?? i + 1;
-  el.append(node("h2", "", `سؤال ${Number(number).toLocaleString("fa-IR", { useGrouping: false })}`), tags(q[F.reviews]), body);
+  el.append(node("h2", "", `سؤال ${fa(number)}`), tags(q[F.reviews]), body);
   renderMarkdown(body, q[F.body]);
   return el;
 }
@@ -125,8 +125,13 @@ async function load(path, onRows) {
   }
 }
 
+const fa = (n) => Number(n).toLocaleString("fa-IR", { useGrouping: false });
+const chapterLabel = (c) => (c[F.number] == null ? c[F.chapterName] : `فصل ${fa(c[F.number])} - ${c[F.chapterName]}`);
+const fillChapters = (rows) =>
+  fill(chapter, [...rows].sort((a, b) => a[F.number] - b[F.number]), chapterLabel, "انتخاب فصل");
+
 function fill(select, rows, label, placeholder) {
-  select.replaceChildren(new Option(placeholder, ""), ...rows.map((r) => new Option(r[label], r[F.id])));
+  select.replaceChildren(new Option(placeholder, ""), ...rows.map((r) => new Option(typeof label === "function" ? label(r) : r[label], r[F.id])));
   select.disabled = !rows.length;
 }
 
@@ -136,7 +141,7 @@ subject.onchange = () => {
   list.replaceChildren();
   fill(chapter, [], F.chapterName, "انتخاب فصل");
   if (subject.value)
-    load(endpoints.chapters(subject.value), (rows) => fill(chapter, rows, F.chapterName, "انتخاب فصل"));
+    load(endpoints.chapters(subject.value), fillChapters);
 };
 
 chapter.onchange = () => {

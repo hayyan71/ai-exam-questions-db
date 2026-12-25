@@ -64,7 +64,7 @@ export default {
 
 				const result = await env.ai_exam_questions_db
 					.prepare(
-						`SELECT id, name
+						`SELECT id, number, name
 						 FROM chapters
 						 WHERE subject_id = ?
 						 ORDER BY number,id`,
