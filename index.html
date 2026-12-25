@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بانک سؤالات امتحانی</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.css">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>بانک سؤالات امتحانی</h1>
+    <div class="filters">
+      <label>درس <select id="subject" disabled></select></label>
+      <label>فصل <select id="chapter" disabled></select></label>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div id="status" role="status"></div>
+  <div id="list"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.5.1/dist/purify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/katex.min.js"></script>
+<script src="./config.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

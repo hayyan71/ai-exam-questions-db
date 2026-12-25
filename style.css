@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fa;color:#1f2328;font:400 16px/1.9 Vazirmatn,Tahoma,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:16px}
+header{background:#fff;border-bottom:1px solid #d1d9e0}
+h1{font-size:1.35rem;margin:0 0 8px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+select{display:block;width:100%;font:inherit;padding:6px 10px;border:1px solid #d1d9e0;border-radius:6px;background:#fff;color:inherit}
+#status{text-align:center;color:#59636e;padding:12px 0}
+#status:empty{display:none}
+button{font:inherit;cursor:pointer}
+.card{background:#fff;border:1px solid #d1d9e0;border-radius:8px;padding:18px 20px;margin-bottom:20px;min-width:0}
+.card h2{font-size:1rem;margin:0 0 6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:.75rem;line-height:1.8;padding:0 10px;border:1px solid;border-radius:999px;cursor:default}
+button.tag{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}
+.approved{background:#dafbe1;color:#116329;border-color:#4ac26b}
+.rejected{background:#ffebe9;color:#a40e26;border-color:#ff8182}
+.needs_review{background:#fff8c5;color:#7d4e00;border-color:#d4a72c}
+.not_reviewed{background:#eff2f5;color:#59636e;border-color:#d1d9e0}
+.note{font-size:.9rem;border-inline-start:3px solid #d1d9e0;padding-inline-start:10px;margin-top:10px;white-space:pre-wrap}
+.body{margin-top:12px;overflow-wrap:anywhere}
+.body h1,.body h2,.body h3{font-size:1.1rem}
+.body img{max-width:100%}
+.body ul,.body ol{padding-inline-start:1.5em}
+.scroll,.math-block,pre{display:block;max-width:100%;overflow-x:auto}
+table{border-collapse:collapse;min-width:100%}
+th,td{border:1px solid #d1d9e0;padding:4px 10px;text-align:start;overflow-wrap:normal}
+pre,code{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:.88em}
+pre{text-align:left;background:#f6f8fa;padding:12px;border-radius:6px;line-height:1.6;overflow-wrap:normal}
+:not(pre)>code{background:#eff2f5;padding:1px 5px;border-radius:4px}
+.math,.math-block{direction:ltr;unicode-bidi:isolate}
+@media(max-width:560px){.filters{grid-template-columns:1fr}.card{padding:14px}}
