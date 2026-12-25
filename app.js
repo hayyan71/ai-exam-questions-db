@@ -16,6 +16,7 @@ const mathHtml = (tex, display) =>
 
 marked.use({
   gfm: true,
+  breaks: true,
   extensions: [
     {
       name: "mathBlock", level: "block",
